@@ -143,10 +143,9 @@ wss.on("connection", (ws, req) => {
         if (msg.type === "join") {
             ws.room = msg.room;
 
-            if (!msg.userId || msg.userId !== ws.userId) {
-                ws.send(JSON.stringify({ type: "error", message: "invalid identity" }))
-                ws.close()
-                return
+            if(msg.userId){
+                ws.userId=msg.userId
+                await ensureUser(ws.userId)
             }
 
             const roomId = msg.room
@@ -274,14 +273,8 @@ wss.on("connection", (ws, req) => {
                     ws.send(JSON.stringify({ type: "error", message: "session expired" }));
                     return;
                 }
-                if (session.user_id !== ws.userId) {
-                    ws.send(JSON.stringify({
-                        type: "error",
-                        message: "identity mismatch"
-                    }))
-                    ws.close()
-                    return
-                }
+                
+                ws.userId = session.user_id
 
                 ws.room = session.room_id;
                 ws.username = session.username;
