@@ -299,6 +299,12 @@ wss.on("connection", (ws, req) => {
                 clients.forEach(c => { if (c.sessionId === ws.sessionId) clients.delete(c); });
                 clients.add(ws);
 
+                ws.send(JSON.stringify({
+                    type: "session",
+                    sessionId: ws.sessionId,
+                    username: ws.username
+                }))
+
                 ws.send(JSON.stringify({ type: "reconnected" }));
                 broadcast(ws.room, { type: "room_status", users: clients.size, usernames: getUsernames(ws.room) });
 
