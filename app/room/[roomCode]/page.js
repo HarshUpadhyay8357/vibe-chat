@@ -243,12 +243,12 @@ const page = () => {
     }
 
     return (
-        <div className='h-screen w-full bg-linear-to-b from-blue-950 to-black flex flex-col justify-center items-center'>
+        <div className='h-dvh w-full bg-linear-to-b from-blue-950 to-black flex flex-col justify-center items-center overflow-hidden'>
             <div className="header flex gap-0 font-bold text-2xl sm:text-3xl md:text-4xl m-2">
                 <h1 className='text-white'>Vibe</h1>
                 <h1 className='text-cyan-300'>Chat</h1>
             </div>
-            <div className='container bg-slate-400/10 min-h-[90vh] w-[90%] max-w-9xl rounded-2xl z-0 flex flex-col items-center justify-between gap-14'>
+            <div className='container bg-slate-400/10 flex-1 w-[95%] max-w-9xl rounded-2xl z-0 flex flex-col items-center justify-between gap-4 p-2 mb-2'>
                 <div className="heading border-2 items-center border-indigo-500 outline-none p-4 w-full min-h-[10%] flex-col md:flex-row">
                     <div className='flex justify-between'>
                         <div className='flex'>
