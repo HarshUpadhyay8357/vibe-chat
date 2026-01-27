@@ -249,13 +249,13 @@ const page = () => {
                 <h1 className='text-cyan-300'>Chat</h1>
             </div>
             <div className='container bg-slate-400/10 flex-1 w-[95%] max-w-9xl rounded-2xl z-0 flex flex-col items-center justify-between gap-4 p-2 mb-2'>
-                <div className="heading border-2 items-center border-indigo-500 outline-none p-4 w-full min-h-[10%] flex-col md:flex-row">
-                    <div className='flex justify-between'>
-                        <div className='flex'>
-                            <div className="roomcode text-white text-2xl font-medium">Room</div>
-                            <div className="roomcode text-cyan-300 text-2xl font-medium">Code: </div>
-                            <div className="code text-2xl">{params.roomCode}</div>
-                            <button onClick={handleCopy} className="copy pl-3 cursor-pointer">
+                <div className="heading border-2 border-indigo-500 outline-none p-3 sm:p-4 w-full shrink-0 rounded-xl bg-slate-400/5">
+                    <div className='flex flex-col sm:flex-row justify-between items-center w-full gap-2 sm:gap-0'>
+                        <div className='flex items-center gap-1'>
+                            <div className="roomcode text-white text-lg sm:text-2xl font-medium">Room</div>
+                            <div className="roomcode text-cyan-300 text-lg sm:text-2xl font-medium">Code: </div>
+                            <div className="code text-white text-lg sm:text-2xl font-bold">{params.roomCode}</div>
+                            <button onClick={handleCopy} className="copy p-2 cursor-pointer hover:bg-white/10 rounded-full transition-colors">
                                 <svg
                                     xmlns="http://www.w3.org/2000/svg"
                                     width="24"
@@ -273,14 +273,14 @@ const page = () => {
                             </button>
                         </div>
                         {otherUserName && (
-                            <div className="flex items-center gap-2">
-                                <span className={`font-medium text-xl ${usersCount < 2 ? "text-slate-500" : "text-cyan-300"}`}>
+                            <div className="flex items-center gap-2 bg-black/20 px-3 py-1 rounded-full sm:bg-transparent sm:px-0 sm:py-0">
+                                <span className={`font-medium text-sm sm:text-xl ${usersCount < 2 ? "text-slate-500" : "text-cyan-300"}`}>
                                     {usersCount < 2 ? "Offline:" : "Chatting with:"}
                                 </span>
-                                <span className={`font-bold text-2xl ${usersCount < 2 ? "text-slate-400" : "text-white"}`}>
+                                <span className={`font-bold text-base sm:text-2xl truncate max-w-37.5 sm:max-w-none ${usersCount < 2 ? "text-slate-400" : "text-white"}`}>
                                     {otherUserName}
                                 </span>
-                                <div className={`h-3 w-3 rounded-full ${usersCount === 2
+                                <div className={`h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full shrink-0 ${usersCount === 2
                                     ? "bg-green-500 animate-pulse"
                                     : "bg-red-500"
                                     }`}></div>
