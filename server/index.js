@@ -143,8 +143,8 @@ wss.on("connection", (ws, req) => {
         if (msg.type === "join") {
             ws.room = msg.room;
 
-            if(msg.userId){
-                ws.userId=msg.userId
+            if (msg.userId) {
+                ws.userId = msg.userId
                 await ensureUser(ws.userId)
             }
 
@@ -154,22 +154,22 @@ wss.on("connection", (ws, req) => {
             let room = await getRoom(roomId)
 
             if (!room) {
-                if(msg.joinMode==="join"){
+                if (msg.joinMode === "join") {
                     ws.send(JSON.stringify({
-                        type:"error",
-                        message:"room not found"
+                        type: "error",
+                        message: "room not found"
                     }))
                     ws.close()
                     return
                 }
-                if(msg.joinMode==="create"){
+                if (msg.joinMode === "create") {
                     await createRoom(roomId, userId)
                     room = await getRoom(roomId)
                 }
                 else {
-                     ws.send(JSON.stringify({ type: "error", message: "room not found" }))
-                     ws.close()
-                     return
+                    ws.send(JSON.stringify({ type: "error", message: "room not found" }))
+                    ws.close()
+                    return
                 }
             }
             else if (!room.user2_id && room.user1_id !== userId) {
@@ -177,6 +177,19 @@ wss.on("connection", (ws, req) => {
                 room = await getRoom(roomId)
             }
             else {
+
+                if (!room.user1_id) {
+                    await db.execute({
+                        sql: `UPDATE rooms SET user1_id=? WHERE room_id=?`,
+                        args: [userId, roomId]
+                    })
+                    room = await getRoom(roomId)
+                }
+
+                else if (!room.user2_id && room.user1_id !== userId) {
+                    await addSecondUser(roomId, userId)
+                }
+
                 if (room.user1_id !== userId && room.user2_id !== userId) {
                     ws.send(JSON.stringify({
                         type: "error",
@@ -213,18 +226,18 @@ wss.on("connection", (ws, req) => {
                 null,
                 null
             )
-            
+
             clients.add(ws)
-            
+
             const currentCount = clients.size;
-            const statusPayload = { type: "room_status", users: currentCount, usernames: getUsernames(roomId)};
-            
+            const statusPayload = { type: "room_status", users: currentCount, usernames: getUsernames(roomId) };
+
             ws.send(JSON.stringify({
                 type: "session",
                 sessionId: sessionId,
                 username: username
             }))
-            
+
             ws.send(JSON.stringify(statusPayload));
             broadcast(roomId, statusPayload);
 
@@ -273,7 +286,7 @@ wss.on("connection", (ws, req) => {
                     ws.send(JSON.stringify({ type: "error", message: "session expired" }));
                     return;
                 }
-                
+
                 ws.userId = session.user_id
 
                 ws.room = session.room_id;
@@ -287,7 +300,7 @@ wss.on("connection", (ws, req) => {
                 clients.add(ws);
 
                 ws.send(JSON.stringify({ type: "reconnected" }));
-                broadcast(ws.room, { type: "room_status", users: clients.size, usernames: getUsernames(ws.room)});
+                broadcast(ws.room, { type: "room_status", users: clients.size, usernames: getUsernames(ws.room) });
 
                 const history = await getRoomMessages(ws.room);
                 ws.send(JSON.stringify({ type: "history", messages: history }));
@@ -398,6 +411,16 @@ wss.on("connection", (ws, req) => {
 
             await deleteSession(ws.userId, ws.room)
 
+            await db.execute({
+                sql: `UPDATE rooms SET user1_id = NULL WHERE room_id = ? AND user1_id = ?`,
+                args: [room, ws.userId]
+            })
+
+            await db.execute({
+                sql: `UPDATE rooms SET user2_id = NULL WHERE room_id = ? AND user2_id = ?`,
+                args: [room, ws.userId]
+            })
+
             const leaveMessageId = uuidv4()
             await saveMessage(
                 leaveMessageId,
@@ -420,7 +443,7 @@ wss.on("connection", (ws, req) => {
                 users: roomClients.get(room)?.size || 0,
                 usernames: getUsernames(room)
             })
-        }, 3333)
+        }, 1333)
 
     })
 })
