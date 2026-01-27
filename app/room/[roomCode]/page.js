@@ -297,7 +297,7 @@ const page = () => {
                         return (
                             <div
                                 key={msg.id}
-                                className={`max-w-[40%] w-fit
+                                className={`max-w-[80%] sm:max-w-[40%] w-fit text-sm sm:text-base
               ${isSystem
                                         ? "mx-auto text-center text-indigo-500 font-bold"
                                         : isMe
