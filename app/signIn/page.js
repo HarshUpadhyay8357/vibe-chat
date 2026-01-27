@@ -51,7 +51,7 @@ const page = () => {
 
   return (
     <div className='h-screen w-full bg-linear-to-b from-blue-950 to-black flex justify-center items-center'>
-      <div className='container bg-slate-400/20 min-h-[70vh] w-[90%] max-w-3xl p-8 rounded-2xl z-0 flex flex-col items-center gap-14'>
+      <div className='container bg-slate-400/20 min-h-[70vh] w-[90%] max-w-3xl p-6 md:p-8 rounded-2xl z-0 flex flex-col items-center gap-8 md:gap-14'>
         <div className="header flex gap-0 font-bold text-4xl sm:text-5xl md:text-6xl">
           <h1 className='text-white'>Vibe</h1>
           <h1 className='text-cyan-300'>Chat</h1>
@@ -59,8 +59,8 @@ const page = () => {
         <div className="username flex gap-6">
           <input value={username} onChange={(e) => { setUsername(e.target.value) }} className='border-2 border-indigo-500 outline-none rounded-xl p-2 placeholder-cyan-500 w-full sm:w-96' type="text" placeholder='Enter your username' />
         </div>
-        <div className="room flex flex-col md:flex-row items-center gap-6">
-          <div className="create relative min-w-[60%] md:min-w-[40%]">
+        <div className="room flex flex-col md:flex-row items-center gap-4 md:gap-6 w-full justify-center">
+          <div className="create relative w-full max-w-sm md:w-auto md:min-w-[40%]">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -81,8 +81,8 @@ const page = () => {
             </button>
           </div>
           <div className="hidden md:block text-5xl text-slate-400">|</div>
-          <div className='flex gap-2'>
-            <form onSubmit={handleJoin} className='flex relative'>
+          <div className='flex gap-2 w-full max-w-sm md:w-auto'>
+            <form onSubmit={handleJoin} className='flex relative flex-1'>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 24 24"
@@ -97,7 +97,7 @@ const page = () => {
                 <path d="M16 12v3" />
                 <path d="M19 12v2" />
               </svg>
-              <input value={roomCode} onChange={(e) => { setRoomCode(e.target.value) }} className='border-2 border-indigo-500 outline-none rounded-xl p-2 pl-10 placeholder-cyan-500' type="text" placeholder='Enter room code' />
+              <input value={roomCode} onChange={(e) => { setRoomCode(e.target.value) }} className='border-2 border-indigo-500 outline-none rounded-xl p-2 pl-10 placeholder-cyan-500 w-full min-w-0' type="text" placeholder='Enter room code' />
             </form>
             <button type='button' onClick={handleJoin} className="border-2 border-indigo-500 rounded-xl font-bold text-cyan-500 p-2 w-full cursor-pointer">
               Join
