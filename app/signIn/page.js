@@ -99,7 +99,7 @@ const page = () => {
               </svg>
               <input value={roomCode} onChange={(e) => { setRoomCode(e.target.value) }} className='border-2 border-indigo-500 outline-none rounded-xl p-2 pl-10 placeholder-cyan-500 w-full min-w-0' type="text" placeholder='Enter room code' />
             </form>
-            <button type='button' onClick={handleJoin} className="border-2 border-indigo-500 rounded-xl font-bold text-cyan-500 p-2 w-full cursor-pointer">
+            <button type='button' onClick={handleJoin} className="border-2 border-indigo-500 rounded-xl font-bold text-cyan-500 p-2 px-6 w-auto cursor-pointer">
               Join
             </button>
           </div>
