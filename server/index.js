@@ -443,7 +443,7 @@ wss.on("connection", (ws, req) => {
                 users: roomClients.get(room)?.size || 0,
                 usernames: getUsernames(room)
             })
-        }, 1333)
+        }, 3333)
 
     })
 })
