@@ -232,7 +232,7 @@ const page = () => {
                     <p className="opacity-80">{joinError}</p>
 
                     <button
-                        className="px-4 py-2 rounded bg-blue-600 hover:bg-blue-700"
+                        className="px-4 py-2 rounded bg-blue-600 hover:bg-blue-700 cursor-pointer"
                         onClick={() => window.location.href = "/signIn"}
                     >
                         Go Back
@@ -342,7 +342,6 @@ const page = () => {
                             disabled={usersCount < 2}
                             value={message}
                             onChange={handleChange}
-                            // Added 'pr-12' to prevent text overlapping the button
                             className='border-2 border-indigo-500 outline-none rounded-xl p-2 pl-4 pr-12 placeholder-cyan-500 w-full bg-transparent text-cyan-300'
                             type="text"
                             placeholder={
